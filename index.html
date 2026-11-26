@@ -144,6 +144,9 @@
   .keybox{margin-top:14px; padding:14px; background:#efe4c6; border:3px dashed var(--navy)}
   .keybox input{width:100%; max-width:460px; font:15px "Courier Prime",monospace; padding:8px; border:3px solid var(--navy); margin:6px 0}
   .keystatus{font-weight:800}
+  .savebox{margin-top:12px;padding:10px 12px;background:#fff;border:2px dashed var(--barn)}
+  .btn.attention{background:var(--mustard);border-color:var(--barn-dk);color:#000;animation:glow 1.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 0 rgba(224,165,38,.9)}50%{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 6px rgba(224,165,38,0)}}
   .addform{display:grid; grid-template-columns:1fr 1fr; gap:10px 14px}
   .addform .wide{grid-column:1/-1}
   .addform label{display:flex; flex-direction:column; font-weight:800; font-size:13px; color:var(--navy); gap:4px}
@@ -340,13 +343,15 @@
           </ol>
           <input id="lUrl" placeholder="Paste the address-bar link or the Embed a map HTML" style="width:100%;font:13px 'Courier Prime',monospace;padding:8px;border:3px solid var(--navy)">
           <div style="margin-top:6px"><button class="btn" id="lSave">Save from link</button> <span class="keystatus" id="lMsg"></span></div>
+          <div class="savebox">
+            <strong>💾 Then save into the file</strong>
+            <p style="margin:4px 0 8px;font-size:14px">Saved views and new properties stay in this browser until you download them. When you're done, click below and send the downloaded file to Claude, or upload it to GitHub as <code>index.html</code>.</p>
+            <button class="btn" id="dlBtn">Download updated app</button> <span id="dlMsg" class="keystatus"></span>
+          </div>
         </div>
         <div style="margin-top:10px"><strong>Option 2: aim it inside the app</strong> (needs the Maps JavaScript API on your key)<br>
         <button class="btn" id="tOpen" style="margin-top:6px">Fine-tune this view</button></div>
         <p class="keystatus" id="tDone"></p>
-        <h3 style="margin-top:16px">💾 Save into the file</h3>
-        <p>New properties and locked-in locations are saved in this browser first. Click below to download a new copy of the app with everything built in, then replace your old file with it. That copy is the one to share or put online.</p>
-        <button class="btn" id="dlBtn">Download updated app</button> <span id="dlMsg" class="keystatus"></span>
       </div>
     </div>
   </section>
@@ -758,7 +763,7 @@ function wireCards(){
    BAKED holds each building's exact address point, the nearest Street View
    photo (pano) and the camera direction that faces the building. With it, the
    app uses only the free Maps Embed API. Fill it with the Builder tool in About. */
-const BAKED_IN = /*BAKED_START*/{"vallejo":{"lat":37.79855,"lng":-122.41513,"exact":false,"pano":"-_lrV-xMu0n6x2moYBnuzA","heading":262,"pitch":20,"fov":90,"tuned":true},"lumberbaron":{"lat":39.76785,"lng":-105.0179,"exact":false,"pano":"YUkIuLFktn7uxQC71zvBdQ","heading":354,"pitch":0,"fov":75,"tuned":true},"baymiller":{"lat":39.11535,"lng":-84.52955,"exact":false,"pano":"sFoVqTbVqV8Jo38xZpvjdQ","heading":239,"pitch":15,"fov":90,"tuned":true},"butte":{"lat":46.01445,"lng":-112.55135,"exact":false,"pano":"bnd8eTnNMyVvXv9sYzRX8Q","heading":353,"pitch":3,"fov":75,"tuned":true},"hartford":{"lat":35.0224,"lng":-94.3805,"exact":false,"pano":"UFowhabnkEWe7l8-K7hCDA","heading":114,"pitch":-4,"fov":75,"tuned":true},"silo":{"lat":38.665,"lng":-97.305,"exact":false,"pano":"RO9HmW_PJG8v-3NuSejw8Q","heading":254,"pitch":1,"fov":75,"tuned":true},"eudora":{"lat":38.9426,"lng":-95.0985,"exact":false,"pano":"WGXn6cYxYeTGIgPjixy9rA","heading":89,"pitch":0,"fov":90,"tuned":true},"mazomanie":{"lat":43.177,"lng":-89.7955,"exact":false,"pano":"_zbFXCIYclqYK0CvijzvPQ","heading":36,"pitch":12,"fov":75,"tuned":true},"doble":{"lat":42.381,"lng":-71.1185,"exact":false,"pano":"oCrUhUBAciI5yDG8iEVF0g","heading":307,"pitch":5,"fov":90,"tuned":true},"pumphouse":{"lat":38.3058,"lng":-77.4567,"exact":false,"pano":"4yG-NhVjfIJipwPb2GAmZg","heading":71,"pitch":1,"fov":75,"tuned":true},"brookline":{"lat":42.3407,"lng":-71.1205,"exact":false,"pano":"M5qv-nC9iPyBDzlqyVeFdg","heading":316,"pitch":10,"fov":90,"tuned":true},"saginaw":{"lat":43.4205,"lng":-83.9725,"exact":false,"pano":"dqKxtiM-7yvP6eU8a8fa3A","heading":301,"pitch":-4,"fov":75,"tuned":true},"ellsworth":{"lat":40.4545,"lng":-79.9298,"exact":false,"pano":"ucXSQMwgvOLWdcuS_5mJtw","heading":2,"pitch":-4,"fov":75,"tuned":true},"deertrail":{"lat":39.6153,"lng":-104.043,"exact":false,"pano":"RUIi3BUe2dVMAKO1NoiwYg","heading":72,"pitch":0,"fov":75,"tuned":true},"silo-il":{"lat":39.13,"lng":-89.493,"exact":false,"pano":"dP6cTAOf9YJ26KG9gqh8EQ","heading":216,"pitch":0,"fov":75,"tuned":true},"pennscave":{"lat":40.8823,"lng":-77.6145,"exact":false,"pano":"CIHM0ogKEICAgIDatdOWaA","ugc":true,"embedSrc":"https://www.google.com/maps/embed?pb=!4v1794006403147!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGF0ZE9XYUE.!2m2!1d40.88247544495609!2d-77.6101508990738!3f297.6887962905466!4f1.814235921477092!5f0.7820865974627469","heading":298,"pitch":2,"fov":75,"tuned":true},"goshen":{"lat":41.58,"lng":-85.834,"exact":false,"pano":"yTRnVQoxMQQpKleW9KJdrQ","ugc":false,"heading":243,"pitch":5,"fov":75,"tuned":true},"ashland":{"lat":46.5895,"lng":-90.889,"exact":false,"pano":"gvu1DO2DdHtXygEK5Aj1dA","ugc":false,"heading":113,"pitch":1,"fov":75,"tuned":true},"gwinn":{"lat":46.2815,"lng":-87.441,"exact":false,"pano":"zWrkOxSUrZLInf1UPQTfxQ","ugc":false,"heading":70,"pitch":-9,"fov":89,"tuned":true},"traincar":{"lat":47.064,"lng":-124.162,"exact":false,"pano":"yBcML8tlBI1kCIE02n1hqQ","ugc":false,"heading":223,"pitch":-3,"fov":38,"tuned":true},"odessa-hotel":{"lat":47.3325,"lng":-118.6895,"exact":false,"pano":"7AMGpYrnZBTVRRNCfVAOyw","ugc":false,"heading":178,"pitch":0,"fov":75,"tuned":true},"odessa-silo":{"lat":47.36,"lng":-118.72,"exact":false,"pano":"isZ2twnPVFjH-caaLk0EOw","ugc":false,"heading":87,"pitch":-1,"fov":15,"tuned":true},"lansford":{"lat":40.832,"lng":-75.881,"exact":false,"pano":"QzBOg3HYexh_KK3xy1uqbQ","ugc":false,"heading":196,"pitch":30,"fov":90,"tuned":true},"roy-bank":{"lat":47.3315,"lng":-108.9595,"exact":false,"pano":"NSL_IdLk01VkztYF368ftQ","ugc":false,"heading":189,"pitch":-2,"fov":75,"tuned":true},"perrysburg-jail":{"lat":41.5555,"lng":-83.629,"exact":false,"pano":"6NqHgdPH4Q9DFgtbTqfSVA","ugc":false,"heading":100,"pitch":11,"fov":75,"tuned":true},"tionesta":{"lat":41.493,"lng":-79.456,"exact":false,"pano":"UW4mtjVm-Bck5HKJ_QXf2g","ugc":false,"heading":270,"pitch":0,"fov":70,"tuned":true},"fortpierre":{"lat":44.43,"lng":-100.42,"exact":false,"pano":"Pa0BXQ4lI4sCv0dXv3LzAQ","ugc":false,"heading":29,"pitch":-4,"fov":26,"tuned":true},"lenox":{"lat":42.348,"lng":-73.293,"exact":false,"pano":"zwse2ECCiAdAnRrjxNhbrA","ugc":false,"heading":62,"pitch":-3,"fov":38,"tuned":true},"aboite":{"lat":41.0255,"lng":-85.312,"exact":false,"pano":"-ATz9AwY328-ZICEVozJ8g","ugc":false,"heading":31,"pitch":4,"fov":75,"tuned":true},"auburn-bank":{"lat":40.3925,"lng":-95.841,"exact":false,"pano":"nZ4HyaVtkrFZmlfBdM-3rw","ugc":false,"heading":119,"pitch":8,"fov":75,"tuned":true},"danville":{"lat":40.125,"lng":-87.629,"exact":false,"pano":"gIJBdrU0MlbMcNaQ_BTtOg","ugc":false,"heading":296,"pitch":4,"fov":75,"tuned":true},"britt":{"lat":43.1,"lng":-93.8,"exact":false,"pano":"lTVQJfGFXKUDvn_bUn8AfA","ugc":false,"heading":351,"pitch":5,"fov":75,"tuned":true},"oliver-inn":{"lat":41.6766,"lng":-86.26,"exact":false,"pano":"YhokeauagofSEvh8-STzOQ","ugc":false,"heading":163,"pitch":-5,"fov":75,"tuned":true},"attica-bank":{"lat":41.065,"lng":-82.88,"exact":false,"pano":"f0XJyKV9-fgw9yqy2QYanw","ugc":false,"heading":5,"pitch":0,"fov":75,"tuned":true},"millmont-bunker":{"lat":40.885,"lng":-77.15,"exact":false,"pano":"yS851eEKJHktbUqWToRxWg","ugc":false,"heading":315,"pitch":2,"fov":75,"tuned":true},"council-hill":{"lat":42.44,"lng":-90.32,"exact":false,"pano":"PMvPkdCoVTxAsC81WCUe7w","ugc":false,"heading":155,"pitch":6,"fov":90,"tuned":true},"blomkest-school":{"lat":44.9425,"lng":-95.0233,"exact":false,"pano":"W6P_AUcqw7_HJEcPaZBQPA","ugc":false,"heading":68,"pitch":-2,"fov":75,"tuned":true}}/*BAKED_END*/;
+const BAKED_IN = /*BAKED_START*/{"vallejo":{"lat":37.79855,"lng":-122.41513,"exact":false,"pano":"-_lrV-xMu0n6x2moYBnuzA","heading":262,"pitch":20,"fov":90,"tuned":true},"lumberbaron":{"lat":39.76785,"lng":-105.0179,"exact":false,"pano":"YUkIuLFktn7uxQC71zvBdQ","heading":354,"pitch":0,"fov":75,"tuned":true},"baymiller":{"lat":39.11535,"lng":-84.52955,"exact":false,"pano":"sFoVqTbVqV8Jo38xZpvjdQ","heading":239,"pitch":15,"fov":90,"tuned":true},"butte":{"lat":46.01445,"lng":-112.55135,"exact":false,"pano":"bnd8eTnNMyVvXv9sYzRX8Q","heading":353,"pitch":3,"fov":75,"tuned":true},"hartford":{"lat":35.0224,"lng":-94.3805,"exact":false,"pano":"UFowhabnkEWe7l8-K7hCDA","heading":114,"pitch":-4,"fov":75,"tuned":true},"silo":{"lat":38.665,"lng":-97.305,"exact":false,"pano":"RO9HmW_PJG8v-3NuSejw8Q","heading":254,"pitch":1,"fov":75,"tuned":true},"eudora":{"lat":38.9426,"lng":-95.0985,"exact":false,"pano":"WGXn6cYxYeTGIgPjixy9rA","heading":89,"pitch":0,"fov":90,"tuned":true},"mazomanie":{"lat":43.177,"lng":-89.7955,"exact":false,"pano":"_zbFXCIYclqYK0CvijzvPQ","heading":36,"pitch":12,"fov":75,"tuned":true},"doble":{"lat":42.381,"lng":-71.1185,"exact":false,"pano":"oCrUhUBAciI5yDG8iEVF0g","heading":307,"pitch":5,"fov":90,"tuned":true},"pumphouse":{"lat":38.3058,"lng":-77.4567,"exact":false,"pano":"4yG-NhVjfIJipwPb2GAmZg","heading":71,"pitch":1,"fov":75,"tuned":true},"brookline":{"lat":42.3407,"lng":-71.1205,"exact":false,"pano":"M5qv-nC9iPyBDzlqyVeFdg","heading":316,"pitch":10,"fov":90,"tuned":true},"saginaw":{"lat":43.4205,"lng":-83.9725,"exact":false,"pano":"dqKxtiM-7yvP6eU8a8fa3A","heading":301,"pitch":-4,"fov":75,"tuned":true},"ellsworth":{"lat":40.4545,"lng":-79.9298,"exact":false,"pano":"ucXSQMwgvOLWdcuS_5mJtw","heading":2,"pitch":-4,"fov":75,"tuned":true},"deertrail":{"lat":39.6153,"lng":-104.043,"exact":false,"pano":"RUIi3BUe2dVMAKO1NoiwYg","heading":72,"pitch":0,"fov":75,"tuned":true},"silo-il":{"lat":39.13,"lng":-89.493,"exact":false,"pano":"dP6cTAOf9YJ26KG9gqh8EQ","heading":216,"pitch":0,"fov":75,"tuned":true},"pennscave":{"lat":40.8823,"lng":-77.6145,"exact":false,"pano":"CIHM0ogKEICAgIDatdOWaA","ugc":true,"embedSrc":"https://www.google.com/maps/embed?pb=!4v1794006403147!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGF0ZE9XYUE.!2m2!1d40.88247544495609!2d-77.6101508990738!3f297.6887962905466!4f1.814235921477092!5f0.7820865974627469","heading":298,"pitch":2,"fov":75,"tuned":true},"goshen":{"lat":41.58,"lng":-85.834,"exact":false,"pano":"yTRnVQoxMQQpKleW9KJdrQ","ugc":false,"heading":243,"pitch":5,"fov":75,"tuned":true},"ashland":{"lat":46.5895,"lng":-90.889,"exact":false,"pano":"gvu1DO2DdHtXygEK5Aj1dA","ugc":false,"heading":113,"pitch":1,"fov":75,"tuned":true},"gwinn":{"lat":46.2815,"lng":-87.441,"exact":false,"pano":"zWrkOxSUrZLInf1UPQTfxQ","ugc":false,"heading":70,"pitch":-9,"fov":89,"tuned":true},"traincar":{"lat":47.064,"lng":-124.162,"exact":false,"pano":"yBcML8tlBI1kCIE02n1hqQ","ugc":false,"heading":223,"pitch":-3,"fov":38,"tuned":true},"odessa-hotel":{"lat":47.3325,"lng":-118.6895,"exact":false,"pano":"7AMGpYrnZBTVRRNCfVAOyw","ugc":false,"heading":178,"pitch":0,"fov":75,"tuned":true},"odessa-silo":{"lat":47.36,"lng":-118.72,"exact":false,"pano":"isZ2twnPVFjH-caaLk0EOw","ugc":false,"heading":87,"pitch":-1,"fov":15,"tuned":true},"lansford":{"lat":40.832,"lng":-75.881,"exact":false,"pano":"QzBOg3HYexh_KK3xy1uqbQ","ugc":false,"heading":196,"pitch":30,"fov":90,"tuned":true},"roy-bank":{"lat":47.3315,"lng":-108.9595,"exact":false,"pano":"NSL_IdLk01VkztYF368ftQ","ugc":false,"heading":189,"pitch":-2,"fov":75,"tuned":true},"perrysburg-jail":{"lat":41.5555,"lng":-83.629,"exact":false,"pano":"6NqHgdPH4Q9DFgtbTqfSVA","ugc":false,"heading":100,"pitch":11,"fov":75,"tuned":true},"tionesta":{"lat":41.493,"lng":-79.456,"exact":false,"pano":"UW4mtjVm-Bck5HKJ_QXf2g","ugc":false,"heading":270,"pitch":0,"fov":70,"tuned":true},"fortpierre":{"lat":44.43,"lng":-100.42,"exact":false,"pano":"Pa0BXQ4lI4sCv0dXv3LzAQ","ugc":false,"heading":29,"pitch":-4,"fov":26,"tuned":true},"lenox":{"lat":42.348,"lng":-73.293,"exact":false,"pano":"zwse2ECCiAdAnRrjxNhbrA","ugc":false,"heading":62,"pitch":-3,"fov":38,"tuned":true},"aboite":{"lat":41.0255,"lng":-85.312,"exact":false,"pano":"-ATz9AwY328-ZICEVozJ8g","ugc":false,"heading":31,"pitch":4,"fov":75,"tuned":true},"auburn-bank":{"lat":40.3925,"lng":-95.841,"exact":false,"pano":"nZ4HyaVtkrFZmlfBdM-3rw","ugc":false,"heading":119,"pitch":8,"fov":75,"tuned":true},"danville":{"lat":40.125,"lng":-87.629,"exact":false,"pano":"gIJBdrU0MlbMcNaQ_BTtOg","ugc":false,"heading":296,"pitch":4,"fov":75,"tuned":true},"britt":{"lat":43.1,"lng":-93.8,"exact":false,"pano":"lTVQJfGFXKUDvn_bUn8AfA","ugc":false,"heading":351,"pitch":5,"fov":75,"tuned":true},"oliver-inn":{"lat":41.6766,"lng":-86.26,"exact":false,"pano":"YhokeauagofSEvh8-STzOQ","ugc":false,"heading":163,"pitch":-5,"fov":75,"tuned":true},"attica-bank":{"lat":41.065,"lng":-82.88,"exact":false,"pano":"f0XJyKV9-fgw9yqy2QYanw","ugc":false,"heading":5,"pitch":0,"fov":75,"tuned":true},"millmont-bunker":{"lat":40.885,"lng":-77.15,"exact":false,"pano":"yS851eEKJHktbUqWToRxWg","ugc":false,"heading":315,"pitch":2,"fov":75,"tuned":true},"council-hill":{"lat":42.44,"lng":-90.32,"exact":false,"pano":"PMvPkdCoVTxAsC81WCUe7w","ugc":false,"heading":155,"pitch":6,"fov":90,"tuned":true},"blomkest-school":{"lat":44.9425,"lng":-95.0233,"exact":false,"pano":"W6P_AUcqw7_HJEcPaZBQPA","ugc":false,"heading":68,"pitch":-2,"fov":75,"tuned":true},"orlando-church":{"lat":28.556,"lng":-81.3705,"exact":false,"pano":"lBm-FcAEsfGqX8_DZkXlHQ","ugc":false,"heading":36,"pitch":8,"fov":75,"tuned":true},"pasadena-hotel":{"lat":34.1442,"lng":-118.1317,"exact":false,"pano":"Ha5TWR0pJp3w__CECmuZVg","ugc":false,"heading":319,"pitch":10,"fov":75,"tuned":true},"presidio-landmark":{"lat":37.7858,"lng":-122.4767,"exact":false,"pano":"_UTbXtvyPFKqUobY1wgYUQ","ugc":false,"heading":360,"pitch":-1,"fov":75,"tuned":true},"morristown-clubhouse":{"lat":40.805,"lng":-74.49,"exact":false,"pano":"eNAalpP6uU_EFTCbAJLgcQ","ugc":false,"heading":128,"pitch":2,"fov":75,"tuned":true},"london-viaduct":{"lat":51.4847,"lng":-0.0985,"exact":false,"pano":"I7AHYkNfSSNg7wNkpMTSKg","ugc":false,"heading":140,"pitch":9,"fov":90,"tuned":true}}/*BAKED_END*/;
 let BAKED_LOCAL={}; try{BAKED_LOCAL=JSON.parse(localStorage.getItem("arc-baked")||"{}");}catch(e){}
 let BAKED = {...BAKED_IN,...BAKED_LOCAL};
 function applyBaked(){PROPS.forEach(p=>{const b=BAKED[p.id]; if(b&&typeof b.lat==="number"){p.lat=b.lat;p.lng=b.lng;
@@ -899,7 +904,7 @@ function setBaked(id,rec){
   BAKED_LOCAL[id]=rec; BAKED[id]=rec;
   try{localStorage.setItem("arc-baked",JSON.stringify(BAKED_LOCAL));}catch(e){}
   applyBaked(); render(); builderStatus();
-  document.getElementById("tDone").textContent=`✓ Saved view for ${PROPS.find(x=>x.id===id).name}. Click Download updated app when you're finished.`;
+  document.getElementById("tDone").textContent=`✓ Saved view for ${PROPS.find(x=>x.id===id).name}. Don't forget: click Download updated app (under Save from link) when you're done.`;
 }
 function closeTune(){document.getElementById("tune").classList.remove("on"); document.getElementById("tPano").innerHTML=""; tunePano=null;}
 
@@ -928,10 +933,11 @@ function saveFromLink(){
   const old=BAKED[id]||{lat:p.lat,lng:p.lng,exact:false};
   const rec={...old,...r,tuned:true}; if(r.embedSrc&&!rec.pano) rec.pano="embed";
   setBaked(id,rec);
+  document.getElementById("tDone").textContent="";   // reminder shows next to Save from link instead
   document.getElementById("lUrl").value="";
   msg.textContent=r.ugc
-    ? `✓ Saved for ${p.name}. That's a user-uploaded photo. If the card shows a black box, open it in Google Maps again, click Share → Embed a map → COPY HTML, and paste that here instead.`
-    : `✓ Saved for ${p.name}. Check it on the Vote tab.`;
+    ? `✓ Saved for ${p.name}. That's a user-uploaded photo. If the card shows a black box, open it in Google Maps again, click Share → Embed a map → COPY HTML, and paste that here instead. Don't forget to click Download updated app below when you're done.`
+    : `✓ Saved for ${p.name}. Don't forget: click Download updated app just below when you're done, or it stays only in this browser.`;
 }
 function updateGmLink(){
   const p=PROPS.find(x=>x.id===document.getElementById("tSel").value); if(!p) return;
@@ -956,7 +962,7 @@ function addProperty(e){
   PROPS.push(p); ADDED_LOCAL.push(p);
   state.r[id]=1500; state.w[id]=0; state.l[id]=0; save();
   try{localStorage.setItem("arc-added",JSON.stringify(ADDED_LOCAL));}catch(err){}
-  f.reset(); msg.textContent=`✓ Added "${p.name}". Run Lock in locations below to add its Street View.`;
+  f.reset(); msg.textContent=`✓ Added "${p.name}". Line up its Street View below, then click Download updated app to save it.`;
   renderAdded(); builderStatus();
 }
 function removeAdded(id){
@@ -977,9 +983,12 @@ function builderStatus(){
   if(document.getElementById("tSel")){fillTuneSelect();updateGmLink();}
   const unsaved=(JSON.stringify(CONFIG_LOCAL)!=="{}"&&Object.keys(CONFIG_LOCAL).some(k=>CONFIG_LOCAL[k]!==CONFIG_IN[k])?1:0)+ADDED_LOCAL.length+Object.keys(BAKED_LOCAL).filter(k=>!(k in BAKED_IN)||JSON.stringify(BAKED_IN[k])!==JSON.stringify(BAKED_LOCAL[k])).length;
   const missing=PROPS.filter(p=>!BAKED[p.id]).length;
+  const dl=document.getElementById("dlBtn"), dm=document.getElementById("dlMsg");
+  if(dl&&!window.__downloaded){dl.classList.toggle("attention",unsaved>0);
+    if(unsaved>0) dm.textContent=`⬅ ${unsaved} unsaved change${unsaved>1?"s":""}`; else if(dm.textContent.startsWith("⬅")) dm.textContent="";}
   document.getElementById("bStatus").textContent=
     `${PROPS.length} properties · ${PROPS.length-missing} locked in · ${missing} waiting` +
-    (unsaved?` · Changes not yet saved in the file. Click Download updated app.`:` · Everything is saved in this file.`);
+    (unsaved?` · Changes not yet saved in the file. Click Download updated app (under Save from link).`:` · Everything is saved in this file.`);
 }
 
 /* ---- Download updated app: writes a new copy of this file with everything built in ---- */
@@ -991,7 +1000,8 @@ function downloadApp(){
   ["left","right","rows","bLog","mapbtns","mapnote","addedList","addMsg","bStatus"].forEach(i=>{const n=doc.querySelector("#"+i); if(n) n.innerHTML="";});
   const m=doc.querySelector("#map"); if(m) m.removeAttribute("src");
   doc.querySelector("#modal").classList.remove("on"); doc.querySelector("#tune").classList.remove("on");
-  ["tPano","tMsg","tDone","tAddr","lMsg"].forEach(i=>{const n=doc.querySelector("#"+i); if(n) n.innerHTML="";});
+  doc.querySelector("#dlBtn").classList.remove("attention");
+  ["tPano","tMsg","tDone","tAddr","lMsg","dlMsg"].forEach(i=>{const n=doc.querySelector("#"+i); if(n) n.innerHTML="";});
   doc.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="vote"));
   doc.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.view==="vote"));
   doc.querySelector("#adminTab").setAttribute("hidden","");
@@ -1010,7 +1020,8 @@ function downloadApp(){
   a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
   a.download="adaptive-reuse-corner.html"; document.body.appendChild(a); a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
-  document.getElementById("dlMsg").textContent="✓ Downloaded. Replace your old file with this one. That's the copy to share or put online.";
+  window.__downloaded=true; document.getElementById("dlBtn").classList.remove("attention");
+  document.getElementById("dlMsg").textContent="✓ Downloaded. Send it to Claude, or upload it to GitHub as index.html, to update the live site.";
 }
 
 function choose(i){const w=pair[i],l=pair[1-i];if(!w||!l)return;vote(w.id,l.id);}
