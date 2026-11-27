@@ -97,6 +97,7 @@
   .blurb{font-size:15px; line-height:1.45; margin:0}
   .near{display:flex; flex-wrap:wrap; gap:6px; font-size:13px}
   .near span{background:#e6dcc0; border:1px solid #b9a77a; padding:3px 7px; border-radius:2px}
+  .near b{font-weight:800; color:var(--navy)}
   .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px}
   .btn{font:800 13px "Roboto Slab",serif; text-transform:uppercase; letter-spacing:.5px; text-decoration:none; cursor:pointer;
        padding:8px 12px; border:3px solid var(--navy); background:var(--cream); color:var(--navy); border-radius:3px; box-shadow:0 3px 0 rgba(0,0,0,.3)}
@@ -732,8 +733,8 @@ const NEAR_LIMIT=100; // miles: farther than this shows N/A
 const uniOK=p=>p.uni&&p.uni.m<=NEAR_LIMIT, cityOK=p=>p.city&&p.city.m<=NEAR_LIMIT;
 function nearHTML(p){
   if(!p.uni||!p.city) return `<span>📏 Distances appear after you run Lock in locations</span>`;
-  return (uniOK(p)?`<span>🎓 ${esc(p.uni.n)} · ${fmt(p.uni.m)}</span>`:`<span>🎓 University: N/A (none within ${NEAR_LIMIT} mi)</span>`)
-       + (cityOK(p)?`<span>🏙️ ${esc(p.city.n)} · ${fmt(p.city.m)}</span>`:`<span>🏙️ Big city: N/A (none within ${NEAR_LIMIT} mi)</span>`);}
+  return (uniOK(p)?`<span>🎓 <b>Nearest university:</b> ${esc(p.uni.n)} · ${fmt(p.uni.m)}</span>`:`<span>🎓 <b>Nearest university:</b> N/A (none within ${NEAR_LIMIT} mi)</span>`)
+       + (cityOK(p)?`<span>🏙️ <b>Nearest big city:</b> ${esc(p.city.n)} · ${fmt(p.city.m)}</span>`:`<span>🏙️ <b>Nearest big city:</b> N/A (none within ${NEAR_LIMIT} mi)</span>`);}
 const iframeHTML=(p,src)=>`<iframe referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="${esc(p.name)} view" src="${src}"></iframe>`;
 
 function wireCards(){
