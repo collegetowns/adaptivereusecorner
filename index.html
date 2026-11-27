@@ -145,6 +145,12 @@
   .keybox{margin-top:14px; padding:14px; background:#efe4c6; border:3px dashed var(--navy)}
   .keybox input{width:100%; max-width:460px; font:15px "Courier Prime",monospace; padding:8px; border:3px solid var(--navy); margin:6px 0}
   .keystatus{font-weight:800}
+  .tagrow{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+  .sold{background:#111; color:#fff; font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:1.5px; padding:3px 8px; border-radius:2px; transform:rotate(-3deg)}
+  .writeup{margin-left:auto; font-size:12.5px; font-weight:800; color:var(--barn-dk); text-decoration:none; border-bottom:2px solid currentColor}
+  .writeup:hover{color:var(--navy)}
+  .soldlist{columns:2 260px; column-gap:18px; max-height:340px; overflow:auto; background:#fff; border:2px solid var(--navy); padding:8px 12px; font-size:14px}
+  .soldlist label{display:block; break-inside:avoid; padding:2px 0; cursor:pointer}
   .savebox{margin-top:12px;padding:10px 12px;background:#fff;border:2px dashed var(--barn)}
   .btn.attention{background:var(--mustard);border-color:var(--barn-dk);color:#000;animation:glow 1.6s ease-in-out infinite}
   @keyframes glow{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 0 rgba(224,165,38,.9)}50%{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 6px rgba(224,165,38,0)}}
@@ -177,7 +183,7 @@
   .arena{align-items:stretch}
   #left,#right{display:flex; min-width:0}
   .card{flex:1; min-width:0}
-  .screen{aspect-ratio:auto; height:clamp(180px, calc(100vh - 620px), 460px)}
+  .screen{aspect-ratio:auto; height:clamp(170px, calc(100vh - 650px), 460px)}
   .body{padding:12px 16px 10px; gap:6px}
   .card h2{font-size:21px}
   .price{font-size:18px}
@@ -306,6 +312,11 @@
         <input id="keyIn" placeholder="Paste your Google Maps Embed API key" autocomplete="off" spellcheck="false">
         <div><button class="btn" id="keySave">Save key</button> <button class="btn" id="keyClear">Remove key</button> <span class="keystatus" id="keyStatus"></span></div>
         <p style="font-size:13px">The key is saved only in this browser. Before you put the site online, restrict the key to your website's address in Google Cloud.</p>
+      </div>
+      <div class="keybox" id="soldbox">
+        <h3>🏷️ Mark as sold</h3>
+        <p>Tick a property once it has sold. Its card gets a <strong>Sold</strong> badge, the price reads "Listed at…", and the listing button says "Old listing". Every card keeps its <strong>Read the write-up</strong> link either way. Click <strong>Download updated app</strong> afterward to save it into the file.</p>
+        <div class="soldlist" id="soldList"></div>
       </div>
       <div class="keybox" id="addbox">
         <h3>➕ Add a property</h3>
@@ -708,14 +719,14 @@ function cardHTML(p,side){
       <div class="frame"></div>
     </div>
     <div class="body">
-      <span class="kind">${esc(p.kind)}</span>
+      <div class="tagrow"><span class="kind">${esc(p.kind)}</span>${isSold(p)?`<span class="sold">Sold</span>`:""}${writeup(p)?`<a class="writeup" href="${writeup(p)}" target="_blank" rel="noopener">📰 Read the write-up</a>`:""}</div>
       <h2>${esc(p.name)}</h2>
       <div class="addr">${esc(p.addr)}</div>
-      <div class="price">${esc(p.price)}</div>
+      <div class="price">${isSold(p)?"Listed at "+esc(p.price):esc(p.price)}</div>
       <p class="blurb">${esc(p.blurb)}</p>
       <div class="near">${nearHTML(p)}</div>
       <div class="actions">
-        <a class="btn" href="${p.link}" target="_blank" rel="noopener">Step inside on ${esc(p.site)} →</a>
+        <a class="btn" href="${p.link}" target="_blank" rel="noopener">${isSold(p)?"Old listing on ":"Step inside on "}${esc(p.site)} →</a>
         <button class="btn" data-map="${p.id}">Map to Uni / Big City 📍</button>
       </div>
     </div>
@@ -729,6 +740,8 @@ function render(){
   document.getElementById("tally").textContent="VOTES: "+String(state.votes).padStart(3,"0");
   wireCards();
 }
+const isSold=p=>Array.isArray(CONFIG.sold)&&CONFIG.sold.includes(p.id);
+const writeup=p=>p.source||ISSUE[p.issue]||"";
 const NEAR_LIMIT=100; // miles: farther than this shows N/A
 const uniOK=p=>p.uni&&p.uni.m<=NEAR_LIMIT, cityOK=p=>p.city&&p.city.m<=NEAR_LIMIT;
 function nearHTML(p){
@@ -982,7 +995,7 @@ function renderAdded(){
 }
 function builderStatus(){
   if(document.getElementById("tSel")){fillTuneSelect();updateGmLink();}
-  const unsaved=(JSON.stringify(CONFIG_LOCAL)!=="{}"&&Object.keys(CONFIG_LOCAL).some(k=>CONFIG_LOCAL[k]!==CONFIG_IN[k])?1:0)+ADDED_LOCAL.length+Object.keys(BAKED_LOCAL).filter(k=>!(k in BAKED_IN)||JSON.stringify(BAKED_IN[k])!==JSON.stringify(BAKED_LOCAL[k])).length;
+  const unsaved=(JSON.stringify(CONFIG_LOCAL)!=="{}"&&Object.keys(CONFIG_LOCAL).some(k=>JSON.stringify(CONFIG_LOCAL[k]??"")!==JSON.stringify(CONFIG_IN[k]??""))?1:0)+ADDED_LOCAL.length+Object.keys(BAKED_LOCAL).filter(k=>!(k in BAKED_IN)||JSON.stringify(BAKED_IN[k])!==JSON.stringify(BAKED_LOCAL[k])).length;
   const missing=PROPS.filter(p=>!BAKED[p.id]).length;
   const dl=document.getElementById("dlBtn"), dm=document.getElementById("dlMsg");
   if(dl&&!window.__downloaded){dl.classList.toggle("attention",unsaved>0);
@@ -1036,7 +1049,7 @@ function renderRanks(){
     const r=state.r[p.id], pct=hi===lo?50:Math.round(15+85*(r-lo)/(hi-lo));
     return `<div class="row"><div class="rank">${i+1}</div>
       <div><div class="nm">${esc(p.name)}</div>
-        <div class="meta">${esc(p.kind)} · ${esc(p.addr.split(",").slice(-2).join(",").trim())} · ${esc(p.price)} · <a href="${p.link}" target="_blank" rel="noopener">listing</a></div>
+        <div class="meta">${esc(p.kind)} · ${esc(p.addr.split(",").slice(-2).join(",").trim())} · ${isSold(p)?"<b>Sold</b> · ":""}${esc(p.price)} · <a href="${p.link}" target="_blank" rel="noopener">listing</a>${writeup(p)?` · <a href="${writeup(p)}" target="_blank" rel="noopener">write-up</a>`:""}</div>
         <div class="bar"><i style="width:${pct}%"></i></div></div>
       <div class="score"><b>${Math.round(r)}</b><br>${state.w[p.id]}W–${state.l[p.id]}L</div></div>`;
   }).join("");
@@ -1152,6 +1165,18 @@ document.getElementById("revBtn").onclick=()=>{
   document.getElementById("addbox").scrollIntoView({behavior:"smooth"}); f.elements.name.focus();
 };
 
+
+/* ---- Mark as sold ---- */
+function renderSoldList(){
+  const el=document.getElementById("soldList"); if(!el) return;
+  const sold=new Set(CONFIG.sold||[]);
+  el.innerHTML=PROPS.map(p=>`<label><input type="checkbox" data-sold="${p.id}" ${sold.has(p.id)?"checked":""}> ${esc(p.name)} <small>(${esc(p.addr.split(",").slice(-2).join(",").trim())})</small></label>`).join("");
+  el.querySelectorAll("[data-sold]").forEach(cb=>cb.onchange=()=>{
+    const s=new Set(CONFIG.sold||[]); cb.checked?s.add(cb.dataset.sold):s.delete(cb.dataset.sold);
+    saveConfig("sold",PROPS.map(p=>p.id).filter(id=>s.has(id))); render(); builderStatus();
+  });
+}
+
 /* ================== NAV + KEYS ================== */
 function showView(name){
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.view===name));
@@ -1192,7 +1217,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")choose(0); else if(e.key==="ArrowRight")choose(1); else if(e.key.toLowerCase()==="s")nextPair();
 });
 
-fsStatus(); seStatus(); builderStatus();
+fsStatus(); seStatus(); renderSoldList(); builderStatus();
 nextPair();
 syncAdmin();
 </script>
