@@ -264,6 +264,7 @@
         <li><a href="https://www.collegetowns.org/p/in-defense-of-palm-trees" target="_blank" rel="noopener">In defense of palm trees</a></li>
         <li><a href="https://www.collegetowns.org/p/jensen-huangs-higher-ed-fallout" target="_blank" rel="noopener">Jensen Huang's higher ed fallout</a></li>
         <li><a href="https://www.collegetowns.org/p/grand-theft-auto-vi-university" target="_blank" rel="noopener">Grand Theft Auto VI university</a></li>
+        <li><a href="https://www.collegetowns.org/p/an-academic-reviews-dig" target="_blank" rel="noopener">An academic review's dig</a></li>
       </ul>
       <p>Listings change. A property may have sold or changed price since it was featured. Distances are straight-line estimates.</p>
       <div class="keybox" id="suggest">
@@ -391,7 +392,7 @@
   </div>
 </div>
 
-<footer><a class="powered" href="https://www.collegetowns.org/" target="_blank" rel="noopener">Powered by <b>College Towns</b></a><br><br>More free apps in the <a href="https://applocker.collegetowns.org/" target="_blank" rel="noopener">College Towns App Locker</a><br><a href="#" id="footSuggest">Suggest a property</a> · Listings via Zillow, Redfin, Realtor.com, LoopNet, 1KBB and OnTheMarket, as featured by College Towns. Street View, satellite and map views © Google.</footer>
+<footer><a class="powered" href="https://www.collegetowns.org/" target="_blank" rel="noopener">Powered by <b>College Towns</b></a><br><br>More free apps in the <a href="https://applocker.collegetowns.org/" target="_blank" rel="noopener">College Towns App Locker</a><br><a href="#" id="footSuggest">Suggest a property</a> · Listings via Zillow, Redfin, Realtor.com, LoopNet, 1KBB, OnTheMarket, Pagaly and Erik Olsson, as featured by College Towns. Street View, satellite and map views © Google.</footer>
 
 <script>
 /* ================== DATA ================== */
@@ -403,7 +404,8 @@ const ISSUE = {
   war:"https://www.collegetowns.org/p/war-departments-university-witch-hunt",
   palm:"https://www.collegetowns.org/p/in-defense-of-palm-trees",
   huang:"https://www.collegetowns.org/p/jensen-huangs-higher-ed-fallout",
-  gta:"https://www.collegetowns.org/p/grand-theft-auto-vi-university"
+  gta:"https://www.collegetowns.org/p/grand-theft-auto-vi-university",
+  dig:"https://www.collegetowns.org/p/an-academic-reviews-dig"
 };
 // view: "sv" = Street View first, "sat" = satellite first
 const PROPS = [
@@ -580,6 +582,27 @@ const PROPS = [
    addr:"Dartford St, Walworth, London SE17, UK", q:"Dartford Street, London SE17", lat:51.48470, lng:-0.09850,
    blurb:"An award-winning house built into the arches of a 19th-century railway viaduct in South London, wrapped in rusted steel to muffle the trains. Funky, and a ready-made hideout for GTA: London 1969.",
    link:"https://www.onthemarket.com/details/20398729/", site:"OnTheMarket", issue:"gta"},
+  /* ---- from "An academic review's dig" (Adaptive Reuse Corner: Dig Edition) ---- */
+  {id:"petrified-forest", name:"Petrified Forest Visitor Center", kind:"Gift shop + visitor center", price:"Just under $10,000,000",
+   addr:"4100 Petrified Forest Rd, Calistoga, CA 94515", lat:38.55600, lng:-122.63800,
+   blurb:"The gift shop and visitor center at the heart of California's Petrified Forest, up in wine country. Pricey, but how many people get to live in a museum and tourist attraction?",
+   link:"https://www.zillow.com/homedetails/4100-Petrified-Forest-Rd-Calistoga-CA-94515/2079998745_zpid/", site:"Zillow", issue:"dig"},
+  {id:"blue-canyon-cave", name:"Blue Canyon Cave Property", kind:"Land with a cave", price:"$299,000",
+   addr:"Blue Canyon Rd, Emigrant Gap, CA", q:"Blue Canyon Rd, Emigrant Gap, CA", lat:39.27800, lng:-120.69000,
+   blurb:"A wooded Sierra Nevada property with its own cave, though the cave is only part of what you get. A fitting pick for the archaeology-themed edition.",
+   link:"https://pagaly.com/blue-canyon-rd-emigrant-gap-ca/", site:"Pagaly", issue:"dig"},
+  {id:"vaxjo-bunker", name:"Häxan Cold War Bunker", kind:"Cold War bunker", price:"4,495,000 kr (≈ $440,000)",
+   addr:"Usteryd 7:3, Marklanda, Växjö, Sweden", q:"Marklanda, Växjö, Sweden", lat:56.81500, lng:14.68500,
+   blurb:"A 1973 Swedish military command bunker nicknamed Häxan, \"the Witch.\" Above ground it's just a small hut; below is a big stretch of concrete with a lot of Cold War history hidden inside.",
+   link:"https://www.erikolsson.se/homes/Villa-Usteryd-7:3-Utlangan-Vaxjo-kommun-5942152", site:"Erik Olsson", issue:"dig"},
+  {id:"nola-brewery", name:"Wilkinson Street Brewery Warehouse", kind:"Former brewery warehouse", price:"$7,100,000",
+   addr:"528 Wilkinson St, New Orleans, LA 70130", lat:29.95450, lng:-90.06550,
+   blurb:"An old brewery warehouse in a city with a fascinating, rich history. The price is high, but so is the character.",
+   link:"https://www.zillow.com/homedetails/528-Wilkinson-St-New-Orleans-LA-70130/333566313_zpid/", site:"Zillow", issue:"dig"},
+  {id:"decatur-wpa-school", name:"Decatur WPA Schoolhouse", kind:"1930s WPA school", price:"$710,000",
+   addr:"2591 FM 1204, Decatur, TX 76234", lat:33.25000, lng:-97.48000,
+   blurb:"A rural Texas school built as a New Deal WPA project. It's full of history, and it already looks a bit like an excavation site.",
+   link:"https://www.zillow.com/homedetails/2591-Fm-1204-Decatur-TX-76234/220095550_zpid/", site:"Zillow", issue:"dig"},
 ];
 /* Properties added with the "Add a property" form. ADDED_IN is written by
    "Download updated app"; ones added since then live in this browser. */
@@ -611,7 +634,10 @@ const UNIS = [
   ["Danville Area Community College",40.1350,-87.6050],["UIUC",40.1020,-88.2272],["Waldorf University",43.2630,-93.6370],
   ["Heidelberg University",41.1150,-83.1770],["Bucknell University",40.9545,-76.8836],["Loras College",42.5040,-90.6720],["Ridgewater College",45.1355,-95.0470],
   ["Rollins College",28.5930,-81.3480],["UCF",28.6024,-81.2001],["Caltech",34.1377,-118.1253],["Pasadena City College",34.1442,-118.1196],["Drew University",40.7610,-74.4310],["Saint Elizabeth University",40.7790,-74.4410],
-  ["London South Bank University",51.4983,-0.1020],["King's College London",51.5115,-0.1160],["Iowa State",42.0267,-93.6465],["Eastern Illinois",39.4830,-88.1750],["SIU Edwardsville",38.7930,-89.9970],
+  ["London South Bank University",51.4983,-0.1020],
+  ["Pacific Union College",38.5690,-122.4430],["Sonoma State",38.3400,-122.6740],["Sierra College (Grass Valley)",39.2300,-121.0400],["UC Davis",38.5382,-121.7617],
+  ["Linnaeus University",56.8550,14.8270],["Tulane University",29.9400,-90.1205],["University of New Orleans",30.0280,-90.0680],
+  ["University of North Texas",33.2075,-97.1526],["Weatherford College Wise County",33.2270,-97.5900],["King's College London",51.5115,-0.1160],["Iowa State",42.0267,-93.6465],["Eastern Illinois",39.4830,-88.1750],["SIU Edwardsville",38.7930,-89.9970],
 ];
 const CITIES = [
   ["San Francisco",37.7749,-122.4194],["Oakland",37.8044,-122.2712],["Denver",39.7392,-104.9903],["Aurora, CO",39.7294,-104.8319],
@@ -625,7 +651,8 @@ const CITIES = [
   ["Toledo",41.6528,-83.5379],["Erie",42.1292,-80.0851],["Pierre",44.3683,-100.3510],["Pittsfield",42.4501,-73.2454],["Fort Wayne",41.0793,-85.1394],
   ["Lincoln, NE",40.8136,-96.7026],["Omaha",41.2565,-95.9345],["Champaign",40.1164,-88.2434],["Danville, IL",40.1245,-87.6300],["Mason City",43.1536,-93.2010],
   ["Mansfield, OH",40.7584,-82.5154],["Williamsport",41.2412,-77.0011],["Dubuque",42.5006,-90.6646],["Willmar",45.1219,-95.0433],
-  ["Orlando",28.5384,-81.3789],["Pasadena",34.1478,-118.1445],["Los Angeles",34.0522,-118.2437],["Newark",40.7357,-74.1724],["London",51.5074,-0.1278],["Springfield, IL",39.7817,-89.6501],["Goshen",41.5823,-85.8344],["South Bend",41.6764,-86.2520],
+  ["Orlando",28.5384,-81.3789],["Pasadena",34.1478,-118.1445],["Los Angeles",34.0522,-118.2437],["Newark",40.7357,-74.1724],["London",51.5074,-0.1278],
+  ["Santa Rosa",38.4404,-122.7141],["Sacramento",38.5816,-121.4944],["Reno",39.5296,-119.8138],["Växjö",56.8777,14.8091],["New Orleans",29.9511,-90.0715],["Fort Worth",32.7555,-97.3308],["Denton",33.2148,-97.1331],["Springfield, IL",39.7817,-89.6501],["Goshen",41.5823,-85.8344],["South Bend",41.6764,-86.2520],
 ];
 
 /* ================== HELPERS ================== */
